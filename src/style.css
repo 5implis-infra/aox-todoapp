@@ -1,0 +1,155 @@
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#app {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+form input[type="text"] {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+form p[role="alert"] {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b00020;
+}
+
+[role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+[role="group"] button[aria-pressed="true"] {
+  background: #1a56db;
+  color: #fff;
+  font-weight: 600;
+}
+
+ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: #666;
+}
+
+li label {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+li a {
+  margin-left: 0.5rem;
+}
+
+.detail-dynamic form {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.detail-dynamic label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.detail-dynamic input,
+.detail-dynamic textarea {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+
+.detail-dynamic textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.detail-dynamic p[role="alert"] {
+  flex-basis: auto;
+  font-weight: 600;
+}
+
+.detail-dynamic button {
+  font: inherit;
+}
+
+.detail-dynamic button[type="submit"] {
+  background: #1a56db;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+.detail-dynamic button[type="button"] {
+  background: #fff;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+header h1 {
+  margin: 0.67rem 0;
+}
+
+header p[role="status"] {
+  margin: 0;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.list-dynamic > button:not([aria-pressed]) {
+  font: inherit;
+  display: block;
+  margin-top: 1rem;
+  background: #fff;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+.list-dynamic > button:not([aria-pressed]):disabled {
+  color: #888;
+  border-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.list-dynamic > footer {
+  margin-top: 1rem;
+  color: #666;
+  font-size: 0.875rem;
+}

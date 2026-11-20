@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kill -TERM:*)",
+      "mcp__scheduled-tasks__create_scheduled_task",
+      "mcp__scheduled-tasks__run_scheduled_task",
+      "mcp__scheduled-tasks__update_scheduled_task",
+      "mcp__scheduled-tasks__list_scheduled_tasks",
+      "Bash(git worktree prune:*)",
+      "Bash(node .aoxw/kit/bin/aoxw.mjs clean:*)",
+      "Bash(git branch -d item/*)",
+      "Bash(git branch -d phase/*)",
+      "Bash(git branch -d */phase/*)",
+      "Bash(git branch -D item/*)",
+      "Bash(git branch -D phase/*)",
+      "Bash(git branch -D */phase/*)",
+      "Bash(git worktree remove .aoxw/wt/*)",
+      "Bash(git worktree remove /home/itbrda/dev/5impl.is/aox/rehearsal/todo-app/.aoxw/wt/*)",
+      "Bash(pnpm accept:*)"
+    ]
+  },
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.aoxw/kit/bin/aoxw.mjs\" hook permission || true",
+            "timeout": 86400
+          }
+        ]
+      }
+    ]
+  }
+}

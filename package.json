@@ -1,0 +1,43 @@
+{
+  "name": "todo-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit && vitest run",
+    "accept:mvp-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"mvp-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:mvp-2": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"mvp-2\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:mvp-3": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"mvp-3\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:counter-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"counter-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:clear-done-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"clear-done-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:open-first-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"open-first-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:done-footer-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"done-footer-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:open-title-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"open-title-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:add-hint-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"add-hint-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:clear-filter-1": "node -e 'const {spawnSync}=require(\"node:child_process\");const a=process.argv.slice(1);const only=a.indexOf(\"--only\");if(only>=0)a.splice(only,1,\"--ids\");const r=spawnSync(process.execPath,[\".aox/core/kit/bin/core.mjs\",\"e2e\",\"run\",\"--phase\",\"clear-filter-1\",...a],{stdio:\"inherit\"});process.exit(r.status??1)' --",
+    "accept:all": "node .aox/core/kit/bin/aox.mjs core e2e run",
+    "aox-lab:dev": "node .aox/lab/bin/aox-lab.mjs serve",
+    "aox": "node .aox/core/kit/bin/aox.mjs",
+    "aox:dashboard": "node .aox/core/kit/bin/aox.mjs core dashboard",
+    "aox:open": "node .aox/core/kit/bin/aox.mjs core dashboard --open",
+    "aox:dev": "node .aox/core/kit/bin/aox.mjs core dev",
+    "aox:watch": "node .aox/core/kit/bin/aox.mjs core watch",
+    "aox:doctor": "node .aox/core/kit/bin/aox.mjs core doctor",
+    "aox:render": "node .aox/core/kit/bin/aox.mjs core render",
+    "aox:update": "npx -y github:5implis-infra/aox#v7.4.0 update",
+    "aox-tix:dev": "node .aox/tix/bin/aox-tix.mjs serve"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.2",
+    "happy-dom": "21.0.4",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}
