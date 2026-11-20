@@ -1,4 +1,3 @@
-import { aox } from './.aox/core/kit/e2e.mjs';
 import { createServer } from "node:net";
 import { defineConfig } from "@playwright/test";
 
@@ -17,13 +16,13 @@ async function freePort(): Promise<number> {
 
 // Playwright reloads this file in each worker; the env var, set on the first
 // load, is inherited by the workers so every load sees the same port.
-const port = Number(process.env.AOXW_E2E_PORT) || (await freePort());
-process.env.AOXW_E2E_PORT = String(port);
-const aoxProjectConfig = defineConfig({
+const port = Number(process.env.E2E_PORT) || (await freePort());
+process.env.E2E_PORT = String(port);
+const config = defineConfig({
   testDir: "e2e",
   timeout: 15_000,
   expect: { timeout: 3_000 },
-  workers: Number(process.env.AOXW_TEST_WORKERS_E2E) || 1,
+  workers: Number(process.env.E2E_WORKERS) || 1,
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     actionTimeout: 3_000,
@@ -37,6 +36,4 @@ const aoxProjectConfig = defineConfig({
   },
 });
 
-// aox:begin e2e
-export default aox(aoxProjectConfig);
-// aox:end
+export default config;
