@@ -51,9 +51,9 @@ it("MVP-P2-F05#3 adicionar, alternar e filtrar atualizam lista e barra sem recri
   expect(container.querySelectorAll("li.done")).toHaveLength(1);
 
   const buttons = [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")];
-  buttons.find((b) => b.textContent === "Abertos")!.click();
+  buttons.find((b) => b.textContent === "Active")!.click();
   expect(titles(container)).toEqual(["Pagar conta"]);
-  expect(pressed(container)).toEqual(["Abertos"]);
+  expect(pressed(container)).toEqual(["Active"]);
   expect(container.querySelector("input[type=text]")).toBe(input);
 });
 
@@ -103,7 +103,7 @@ it("CNT-P1-F03#3 o cabeçalho tem o h1 e o contador, e o contador acompanha add,
   expect(counterText(container)).toBe("2 abertas");
   expect(container.querySelector("input[type=text]")).toBe(input);
 
-  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Feitos")!.click();
+  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Completed")!.click();
   expect(counterText(container)).toBe("2 abertas");
   expect(container.querySelector("input[type=text]")).toBe(input);
 });
@@ -155,13 +155,13 @@ it("CLR-P1-F03#4 aceitar o confirm deixa só a aberta, atualiza o contador e des
   expect(container.querySelector("input[type=text]")).toBe(input);
 });
 
-it("CLR-P1-F03#5 com o filtro Abertos e uma só feita, pergunta no singular, exclui e mantém o filtro", () => {
+it("CLR-P1-F03#5 com o filtro Active e uma só feita, pergunta no singular, exclui e mantém o filtro", () => {
   const { container, repository, confirm, button } = mountClear([A, B], true);
-  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Abertos")!.click();
+  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Active")!.click();
   button().click();
   expect(confirm).toHaveBeenCalledWith("Excluir 1 tarefa feita?");
   expect(repository.load()).toEqual([A]);
-  expect(pressed(container)).toEqual(["Abertos"]);
+  expect(pressed(container)).toEqual(["Active"]);
 });
 
 it("OPF-P1-F02#4 a tela mostra abertas antes das feitas, reordena ao marcar e respeita o filtro", () => {
@@ -183,9 +183,9 @@ it("OPF-P1-F02#4 a tela mostra abertas antes das feitas, reordena ao marcar e re
   (container.querySelectorAll("li input[type=checkbox]")[0] as HTMLInputElement).click();
   expect(titles(container)).toEqual(["C", "A", "B"]);
   const buttons = [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")];
-  buttons.find((b) => b.textContent === "Abertos")!.click();
+  buttons.find((b) => b.textContent === "Active")!.click();
   expect(titles(container)).toEqual(["C"]);
-  buttons.find((b) => b.textContent === "Feitos")!.click();
+  buttons.find((b) => b.textContent === "Completed")!.click();
   expect(titles(container)).toEqual(["A", "B"]);
   expect(container.querySelector("input[type=text]")).toBe(input);
 });
@@ -218,7 +218,7 @@ it("DFT-P1-F03#3 o rodapé nasce com o primeiro todo, acompanha as mudanças, ig
   expect(container.querySelector("footer")!.parentElement).toBe(clear().parentElement);
   (container.querySelectorAll("li input[type=checkbox]")[1] as HTMLInputElement).click();
   expect(footerText()).toBe("1 feita de 3");
-  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Feitos")!.click();
+  [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === "Completed")!.click();
   expect(footerText()).toBe("1 feita de 3");
   clear().click();
   expect(footerText()).toBe("0 feitas de 2");
@@ -269,7 +269,7 @@ it("OTI-P1-F02#2 o título ignora o filtro, mantém-se após limpar feitas e vol
   const group = (name: string) =>
     [...m.container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === name)!;
   expect(document.title).toBe("Todo app (2)");
-  for (const name of ["Abertos", "Feitos", "Todos"]) {
+  for (const name of ["Active", "Completed", "All"]) {
     group(name).click();
     expect(document.title).toBe("Todo app (2)");
   }
@@ -305,18 +305,18 @@ function mountFilterLink(save?: () => void) {
   return { container, link, pick };
 }
 
-it("CLF-P1-F02#1 o link aparece só com filtro ativo e volta o filtro para Todos", () => {
+it("CLF-P1-F02#1 o link aparece só com filtro ativo e volta o filtro para All", () => {
   const m = mountFilterLink();
   expect(m.link()).toBeNull();
   for (const [name, want] of [
-    ["Feitos", ["B"]],
-    ["Abertos", ["A"]],
+    ["Completed", ["B"]],
+    ["Active", ["A"]],
   ] as const) {
     m.pick(name);
     expect(titles(m.container)).toEqual(want);
     expect(m.link()).not.toBeNull();
     m.link()!.click();
-    expect(pressed(m.container)).toEqual(["Todos"]);
+    expect(pressed(m.container)).toEqual(["All"]);
     expect(titles(m.container).sort()).toEqual(["A", "B"]);
     expect(m.link()).toBeNull();
   }
@@ -325,7 +325,7 @@ it("CLF-P1-F02#1 o link aparece só com filtro ativo e volta o filtro para Todos
 it("CLF-P1-F02#2 o link fica fora do grupo, sobrevive ao alternar e não mexe no campo, na URL nem no repositório", () => {
   const save = vi.fn();
   const m = mountFilterLink(save);
-  m.pick("Feitos");
+  m.pick("Completed");
   expect(m.link()!.closest("[role=group]")).toBeNull();
   expect(m.container.querySelectorAll("[role=group] button")).toHaveLength(3);
   const li = [...m.container.querySelectorAll("li")].find((l) => l.querySelector("span")?.textContent === "B")!;

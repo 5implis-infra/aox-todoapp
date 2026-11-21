@@ -15,11 +15,11 @@ function mount(current: TodoFilter) {
   return { group, buttons, onFilter };
 }
 
-it("MVP-P2-F04#1 grupo 'Filtro' com Todos, Abertos e Feitos, nessa ordem", () => {
+it("MVP-P2-F04#1 grupo 'Filtro' com All, Active e Completed, nessa ordem", () => {
   const { group, buttons } = mount("all");
   expect(group.getAttribute("role")).toBe("group");
   expect(group.getAttribute("aria-label")).toBe("Filtro");
-  expect(buttons.map((b) => b.textContent)).toEqual(["Todos", "Abertos", "Feitos"]);
+  expect(buttons.map((b) => b.textContent)).toEqual(["All", "Active", "Completed"]);
 });
 
 it.each([

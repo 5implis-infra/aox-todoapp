@@ -51,13 +51,13 @@ it("CLF-P1-F02#3 limpar o filtro com localStorage mostra tudo e não grava nada"
     [...container.querySelectorAll<HTMLButtonElement>("[role=group] button")].find((b) => b.textContent === name)!.click();
   const link = () => [...container.querySelectorAll("a")].find((a) => a.textContent === "Limpar filtro");
   const texts = () => [...container.querySelectorAll("li span")].map((s) => s.textContent);
-  pick("Feitos");
+  pick("Completed");
   expect(texts()).toHaveLength(1);
   expect(link()).toBeDefined();
   const before = localStorage.getItem(STORAGE_KEY);
   link()!.click();
   expect(texts()).toHaveLength(2);
-  expect(container.querySelector("[role=group] button[aria-pressed=true]")!.textContent).toBe("Todos");
+  expect(container.querySelector("[role=group] button[aria-pressed=true]")!.textContent).toBe("All");
   expect(link()).toBeUndefined();
   expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
 });
