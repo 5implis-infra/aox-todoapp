@@ -7,9 +7,9 @@ export interface FilterBarOptions {
 }
 
 const OPTIONS: ReadonlyArray<{ value: TodoFilter; label: string }> = [
-  { value: "all", label: "Todos" },
-  { value: "open", label: "Abertos" },
-  { value: "done", label: "Feitos" },
+  { value: "all", label: "All" },
+  { value: "open", label: "Active" },
+  { value: "done", label: "Completed" },
 ];
 
 export function renderFilterBar({ current, onFilter }: FilterBarOptions): HTMLDivElement {
